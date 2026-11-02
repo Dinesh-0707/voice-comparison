@@ -8,7 +8,9 @@ demoable version, live at the Streamlit link in the portfolio.
 **Result on this run**: 98.2% pairwise verification accuracy across 276
 comparisons (36 same-speaker, 240 different-speaker), with a clear
 separation between distributions — mean cosine similarity 0.70 for
-same-speaker pairs vs. 0.10 for different-speaker pairs.
+same-speaker pairs vs. 0.10 for different-speaker pairs. The threshold was
+chosen on these same 276 pairs, so treat the accuracy as an upper bound; a
+held-out set of speakers would give an unbiased figure.
 
 ## What's used
 - **SpeechBrain's ECAPA-TDNN** (`speechbrain/spkrec-ecapa-voxceleb`) — a
@@ -22,8 +24,6 @@ same-speaker pairs vs. 0.10 for different-speaker pairs.
 - **LibriSpeech** ([openslr.org/12](https://www.openslr.org/12/)) as the
   audio source — a dataset built specifically for speaker verification
   research.
-- **Flask + SQLAlchemy** backend (`forensic_pr/backend`) for organizing
-  audio samples by speaker, source, and date.
 
 ## How it works, end to end
 1. `src/select_clips.py` — picks 6 speakers × 4 clips each from LibriSpeech

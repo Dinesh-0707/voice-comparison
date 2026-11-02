@@ -104,9 +104,7 @@ with st.expander("About this dissertation project", expanded=True):
     st.markdown(
         "**What it is.** My MSc dissertation project: a system for forensic voice "
         "comparison — deciding whether two audio recordings were spoken by the same "
-        "person, and, longitudinally, tracking how a speaker's voice changes over time. "
-        "It's built around a Flask backend with a SQL-backed metadata store for "
-        "organizing audio samples by speaker, source, and date.\n\n"
+        "person, and, longitudinally, tracking how a speaker's voice changes over time.\n\n"
         "**What's used.**\n"
         "- **SpeechBrain's ECAPA-TDNN** (`spkrec-ecapa-voxceleb`) — a pretrained neural "
         "network that converts a raw audio clip into a 192-dimensional speaker embedding: "
@@ -126,5 +124,6 @@ with st.expander("About this dissertation project", expanded=True):
         "(`compute_similarity.py`) — no re-processing of the raw audio needed. On this "
         "run: 98.2% verification accuracy across 276 pairwise comparisons, with same-speaker "
         "pairs averaging 0.70 cosine similarity against 0.10 for different-speaker pairs — "
-        "a clean separation, which is what makes the threshold decision reliable."
+        "a clean separation, which is what makes the threshold decision reliable. The "
+        "threshold was tuned on these same pairs, so the accuracy is an upper bound."
     )
